@@ -31,14 +31,17 @@ public class DigArtifact {
         if (Loadout == 1) {
             damage = 20;
             health = 100;
+            ammo = 60;
             System.err.println("Assault Class Selected");
         }else if (Loadout == 2) {
             damage = 30;
             health = 100;
+            ammo = 40;
             System.out.println("Breacher Class Selected");
         }else if (Loadout == 3) {
             damage = 50;
             health = 100;
+            ammo = 20;
             System.out.println("Sniper Class Selected");
 
         boolean playing = true;
@@ -52,6 +55,29 @@ public class DigArtifact {
 
             System.out.print("Choose:");
             int choice = input.nextInt();
+
+        if (choice ==1);
+        System.out.println("Welcome To The Warzone");
+        System.out.println("An enemy has approached you, select what you would like to do!");
+        int enemyHealth = random.nextInt(51)+50;
+
+        while (enemyHealth > 0 && health>0) {
+            System.out.println("Your Health: " + health);
+            System.out.println("Your Ammo: " + ammo);
+            System.out.println("Enemy Health: " + enemyHealth);
+
+            System.out.println("What would you like to do?");
+            System.out.println("1. Shoot Enemy");
+            System.out.println("2. Reload Gun");
+            System.out.println("3. Run Away");
+
+            System.out.println("Choose: ");
+            int action = input.nextInt();
+
+        }
+
+
+
         }
 
         }
