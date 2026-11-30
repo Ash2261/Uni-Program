@@ -8,13 +8,38 @@ public class DigArtifact {
         Random random = new Random();
 
         int health = 100;
-        int ammo = 60;
+        int ammo = 30;
         int level = 1;
         int xp = 0;
         int kills = 0;
+        int damage = 20;
+        int headshot = 100;
 
-        System.out.println("Welcome to the War Zone");
-        input.close();
+        System.out.println("==========================");
+        System.out.println("  WELCOME TO THE WARZONE!");
+        System.out.println("==========================");
+        System.out.println("Please enter your username");
+        String name = input.nextLine();
+
+        System.out.println("Choose Your Loadout");
+        System.out.println("1. Assault");
+        System.out.println("2. Breacher");
+        System.out.println("3. Sniper");
+
+        int Loadout = input.nextInt();
+
+        if (Loadout == 1) {
+            damage = 20;
+            health = 100;
+            System.err.println("Assault Class Selected");
+        }else if (Loadout == 2) {
+            damage = 30;
+            health = 100;
+            System.out.println("Breacher Class Selected");
+        }else if (Loadout == 3) {
+
+        }
+        
 
     }
     
