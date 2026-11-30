@@ -37,6 +37,9 @@ public class DigArtifact {
             health = 100;
             System.out.println("Breacher Class Selected");
         }else if (Loadout == 3) {
+            damage = 50;
+            health = 100;
+            System.out.println("Sniper Class Selected");
 
         }
         
