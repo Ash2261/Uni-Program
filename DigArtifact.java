@@ -41,6 +41,19 @@ public class DigArtifact {
             health = 100;
             System.out.println("Sniper Class Selected");
 
+        boolean playing = true;
+
+        while (playing && health >0) {
+            System.out.println("-----WARZONE-----");
+            System.out.println("1. Start Game");
+            System.out.println("2. Player Stats");
+            System.out.println("3. Change Loadout");
+            System.out.println("4. Quit Game");
+
+            System.out.print("Choose:");
+            int choice = input.nextInt();
+        }
+
         }
         
 
