@@ -39,12 +39,12 @@ public class DigArtifact {
             ammo = 40;
             System.out.println("Breacher Class Selected");
         }else if (Loadout == 3) {
-            damage = 50;
+            damage = 40;
             health = 100;
             ammo = 20;
             System.out.println("Sniper Class Selected");
 
-        boolean playing = true;
+        }boolean playing = true;
 
         while (playing && health >0) {
             System.out.println("-----WARZONE-----");
@@ -56,7 +56,7 @@ public class DigArtifact {
             System.out.print("Choose:");
             int choice = input.nextInt();
 
-        if (choice ==1);
+        if (choice ==1) {
         System.out.println("Welcome To The Warzone");
         System.out.println("An enemy has approached you, select what you would like to do!");
         int enemyHealth = random.nextInt(51)+50;
@@ -74,6 +74,59 @@ public class DigArtifact {
             System.out.println("Choose: ");
             int action = input.nextInt();
 
+            if (action ==1) {
+                if (ammo > 0) {
+
+                    ammo--;
+
+                    int headshotChance = random.nextInt(100) +1;
+
+                    if (headshotChance <= 20) {
+
+                        int headshotDamage = damage * 2;
+
+                        enemyHealth -= headshotDamage;
+
+                        if (enemyHealth <0) {
+                            enemyHealth = 0;
+                        }
+
+                        System.out.println("HEADSHOT!");
+                        System.out.println("You dealt " + damage + " damage");
+
+                    }else {
+
+                        enemyHealth -= damage;
+
+                        if (enemyHealth <0) {
+                            enemyHealth = 0;
+                        }
+
+                        System.out.println("Enemy has been hit!");
+                        System.out.println("You dealt " + damage + " damage");
+                    
+                    }
+                    
+                    System.out.println("Enemy remaining health: " + enemyHealth);
+
+                    if (enemyHealth > 0) {
+
+                        int enemyDamage = random.nextInt(16) + 5;
+
+                        health -= enemyDamage;
+
+                        System.out.println("Enemy attacked you!");
+                        System.out.println("You lost " + enemyDamage + " health!");
+                    }
+
+
+                }
+            }
+
+
+
+        
+
         }
 
 
@@ -86,3 +139,4 @@ public class DigArtifact {
     }
     
 }
+
