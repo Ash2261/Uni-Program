@@ -54,8 +54,8 @@ public class DigArtifact {
             System.out.println("-----WARZONE-----");
             System.out.println("1. Start Game");
             System.out.println("2. Player Stats");
-            System.out.println("3. Change Loadout");
-            System.out.println("4. Quit Game");
+            System.out.println("3. Quit Game");
+            
 
             System.out.print("Choose:");
             int choice = input.nextInt();
@@ -146,8 +146,9 @@ public class DigArtifact {
             }else if (action == 3) {
 
                 System.out.println("You ran away from the enemy!");
+                System.out.println("Another enemy is approaching!");
                 
-                fighting = false;
+                break;
             
             }else {
 
@@ -158,8 +159,61 @@ public class DigArtifact {
     
         }
 
+        if (enemyHealth <= 0 && health > 0) {
 
+            System.out.println("ENEMY HAS BEEN DEFEATED!");
 
+            kills++;
+            xp+= 50;
+
+            System.out.println("You earned 50XP!");
+            System.out.println("Total XP: " + xp);
+            System.out.println("Total Kills: " + kills);
+
+            if (xp>= level * 100) {
+
+                level++;
+                health = 100;
+
+                System.out.println("You have Leveled Up!");
+                System.out.println("You are now Level:" + level);
+                System.out.println("You are now back to full health!");
+            }
+
+            System.out.println("1. Continue Playing");
+            System.out.println("2. Exit Game");
+
+            System.out.println("Choose: ");
+            int nextChoice = input.nextInt();
+
+            if (nextChoice == 1) {
+
+                System.out.println("Another enemy is approaching!");
+
+            }else if (nextChoice == 2) {
+
+                System.out.println("Thank you for playing, " + name);
+                fighting = false;
+                playing = false;
+            }else {
+                System.out.println("Invalid Choice! Returning to main menu.");
+                fighting = false;
+            }
+        }
+
+        }else if (choice ==2) {
+            System.out.println("-----Player Stats-----");
+            System.out.println("Username: " + name);
+            System.out.println("Health: " + health);
+            System.out.println("Level: " + level);
+            System.out.println("XP: " + xp);
+            System.out.println("Kills: " + kills);
+            System.out.println("Damage: " + damage);
+
+        }else if (choice ==3) {
+
+            System.out.println("Thanks for playing, " +name + "!");
+            playing = false;
         }
 
         }
