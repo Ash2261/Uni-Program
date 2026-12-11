@@ -14,6 +14,7 @@ public class DigArtifact {
         int kills = 0;
         int damage = 20;
         int headshot = 100;
+        int maxAmmo = 30;
 
         System.out.println("==========================");
         System.out.println("  WELCOME TO THE WARZONE!");
@@ -32,16 +33,19 @@ public class DigArtifact {
             damage = 20;
             health = 100;
             ammo = 60;
-            System.err.println("Assault Class Selected");
+            maxAmmo = 60;
+            System.out.println("Assault Class Selected");
         }else if (Loadout == 2) {
             damage = 30;
             health = 100;
             ammo = 40;
+            maxAmmo = 60;
             System.out.println("Breacher Class Selected");
         }else if (Loadout == 3) {
             damage = 40;
             health = 100;
             ammo = 20;
+            maxAmmo = 20;
             System.out.println("Sniper Class Selected");
 
         }boolean playing = true;
@@ -57,6 +61,9 @@ public class DigArtifact {
             int choice = input.nextInt();
 
         if (choice ==1) {
+
+            boolean fighting = true;
+
         System.out.println("Welcome To The Warzone");
         System.out.println("An enemy has approached you, select what you would like to do!");
         int enemyHealth = random.nextInt(51)+50;
@@ -117,16 +124,38 @@ public class DigArtifact {
 
                         System.out.println("Enemy attacked you!");
                         System.out.println("You lost " + enemyDamage + " health!");
+                        
+                        if (health < 0) {
+                            health = 0;
+                        }
                     }
+ 
 
-
+                } else {
+                    System.out.println("You have no ammo! Reload Your Gun!");
                 }
-            }
 
 
+            }else if (action == 2) {
 
-        
+                ammo = maxAmmo;
 
+                System.out.println("You reloaded your gun!");
+                System.out.println("Ammo: " + ammo);
+
+            }else if (action == 3) {
+
+                System.out.println("You ran away from the enemy!");
+                
+                fighting = false;
+            
+            }else {
+
+                System.out.println("Invalid Choice");
+
+        } 
+
+    
         }
 
 
@@ -139,4 +168,5 @@ public class DigArtifact {
     }
     
 }
+
 
