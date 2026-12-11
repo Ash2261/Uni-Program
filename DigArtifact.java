@@ -63,6 +63,8 @@ public class DigArtifact {
         if (choice ==1) {
 
             boolean fighting = true;
+            while (fighting && health > 0) {
+        
 
         System.out.println("Welcome To The Warzone");
         System.out.println("An enemy has approached you, select what you would like to do!");
@@ -99,7 +101,7 @@ public class DigArtifact {
                         }
 
                         System.out.println("HEADSHOT!");
-                        System.out.println("You dealt " + damage + " damage");
+                        System.out.println("You dealt " + headshotDamage + " damage");
 
                     }else {
 
@@ -170,14 +172,14 @@ public class DigArtifact {
             System.out.println("Total XP: " + xp);
             System.out.println("Total Kills: " + kills);
 
-            if (xp>= level * 100) {
+            while (xp>= level * 100) {
 
                 level++;
-                health = 100;
+                
 
                 System.out.println("You have Leveled Up!");
-                System.out.println("You are now Level:" + level);
-                System.out.println("You are now back to full health!");
+                System.out.println("You are now Level: " + level);
+                
             }
 
             System.out.println("1. Continue Playing");
@@ -199,8 +201,6 @@ public class DigArtifact {
                 System.out.println("Invalid Choice! Returning to main menu.");
                 fighting = false;
             }
-        }
-
         }else if (choice ==2) {
             System.out.println("-----Player Stats-----");
             System.out.println("Username: " + name);
@@ -214,13 +214,23 @@ public class DigArtifact {
 
             System.out.println("Thanks for playing, " +name + "!");
             playing = false;
+        }else{
+
+            System.out.println("Invalid Choice! Try Again");
         }
 
+        }
+        if (health<= 0) {
+
+            System.out.println("GAME OVER!");
+            System.err.println("You have been killed " +name +"!");
+            System.out.println("Level: " +level);
+            System.out.println("Kills: " +kills);
         }
         
 
-    }
+        }
     
 }
-
-
+    }
+}
